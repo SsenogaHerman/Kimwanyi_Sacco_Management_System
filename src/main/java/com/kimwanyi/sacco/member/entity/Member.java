@@ -46,8 +46,8 @@ public class Member implements Serializable {
     @OneToMany(mappedBy = "member")
     private List<LoanApplication> loanApplications;
 
-    @OneToMany(mappedBy = "member")
-    private List<Loan> loans;
+    @OneToOne(mappedBy = "member")
+    private Loan loan;
 
     public Member() {
     }
@@ -162,11 +162,11 @@ public class Member implements Serializable {
         this.loanApplications = loanApplications;
     }
 
-    public List<Loan> getLoans() {
-        return loans;
+    public Loan getLoan() {
+        return loan;
     }
 
-    public void setLoans(List<Loan> loans) {
-        this.loans = loans;
+    public void setLoan(Loan loan) {
+        this.loan = loan;
     }
 }
