@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+>
+<f:view>
+    <h:head></h:head>
+    <h:body>
+
+        <h:panelGroup styleClass="sign-form">
+            <h:form>
+                <p:messages id="messages" showDetail="true" closable="true" />
+
+                <p:panel header="Create Account">
+                    <p:panelGrid columns="2" columnClasses="label,value" layout="grid" styleClass="ui-fluid">
+                        <h:outputLabel for="membershipNumber" value="Membership Number" />
+                        <p:inputText id="membershipNumber" value="#{memberBean.member.membershipNumber}" required="true" />
+
+                        <h:outputLabel for="firstName" value="First Name" />
+                        <p:inputText id="firstName" value="#{memberBean.member.firstName}" required="true" />
+
+                        <h:outputLabel for="lastName" value="Last Name" />
+                        <p:inputText id="lastName" value="#{memberBean.member.lastName}" required="true" />
+
+                        <h:outputLabel for="email" value="Email" />
+                        <p:inputText id="email" value="#{memberBean.member.email}" required="true" />
+
+                        <h:outputLabel for="ninNumber" value="NIN Number" />
+                        <p:inputText id="ninNumber" value="#{memberBean.member.nationalId}" required="true" />
+
+                        <h:outputLabel for="phoneNumber" value="Phone Number" />
+                        <p:inputText id="phoneNumber" value="#{memberBean.member.phoneNumber}" required="true" />
+
+                        <h:outputLabel for="address" value="Address" />
+                        <p:inputText id="address" value="#{memberBean.member.address}" required="true" />
+
+                        <h:outputLabel for="password" value="Password" />
+                        <p:password id="password" required="true" feedback="true" match="confirmPassword" />
+
+                        <h:outputLabel for="confirmPassword" value="Confirm Password" />
+                        <p:password id="confirmPassword" required="true" feedback="false" />
+                    </p:panelGrid>
+
+                    <p:commandButton value="Create Account"
+                                     action="#{memberBean.register}"
+                                     update="@form"
+                                     style="margin-top:1rem;" />
+                </p:panel>
+            </h:form>
+
+
+        </h:panelGroup>
+
+
+    </h:body>
+</f:view>
+</html>
