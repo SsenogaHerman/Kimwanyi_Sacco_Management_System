@@ -34,6 +34,7 @@ public class Member implements Serializable {
     private String nationalId;
     private String phoneNumber;
     private String email;
+    private String password;
     private String address;
     private LocalDate dateJoined;
 
@@ -53,7 +54,8 @@ public class Member implements Serializable {
     }
 
     public Member(Long id, String membershipNumber, String firstName, String lastName, String nationalId,
-                  String phoneNumber, String email, String address, LocalDate dateJoined, MemberStatus status) {
+                  String phoneNumber, String email, String password, String address, LocalDate dateJoined,
+                  MemberStatus status) {
         this.id = id;
         this.membershipNumber = membershipNumber;
         this.firstName = firstName;
@@ -61,6 +63,7 @@ public class Member implements Serializable {
         this.nationalId = nationalId;
         this.phoneNumber = phoneNumber;
         this.email = email;
+        this.password = password;
         this.address = address;
         this.dateJoined = dateJoined;
         this.status = status;
@@ -120,6 +123,14 @@ public class Member implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public String getAddress() {

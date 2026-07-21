@@ -5,6 +5,7 @@ import com.kimwanyi.sacco.loan.entity.Loan;
 import com.kimwanyi.sacco.loan.entity.LoanApplication;
 import com.kimwanyi.sacco.loan.entity.LoanRepayment;
 import com.kimwanyi.sacco.member.entity.Member;
+import com.kimwanyi.sacco.member.entity.MembershipApplication;
 import com.kimwanyi.sacco.savings.entity.SavingsAccount;
 import com.kimwanyi.sacco.savings.entity.SavingsTransaction;
 import org.hibernate.SessionFactory;
@@ -20,6 +21,7 @@ public final class HibernateUtil {
                 .managedClasses(
                         Admin.class,
                         Member.class,
+                        MembershipApplication.class,
                         SavingsAccount.class,
                         SavingsTransaction.class,
                         Loan.class,

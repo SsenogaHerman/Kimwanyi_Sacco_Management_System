@@ -1,6 +1,7 @@
 package com.kimwanyi.sacco.member.dao;
 
 import com.kimwanyi.sacco.member.entity.Member;
+import org.hibernate.Session;
 
 import java.util.List;
 
@@ -14,6 +15,14 @@ public interface MemberDAO {
     Member findById(Long id);
 
     Member findByMembershipNumber(String membershipNumber);
+
+    Member findByEmail(String email);
+
+    Member findByEmail(String email, Session session);
+
+    void save(Member member, Session session);
+
+    void update(Member member, Session session);
 
     List<Member> findAll();
 }

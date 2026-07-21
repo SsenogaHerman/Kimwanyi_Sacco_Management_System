@@ -2,8 +2,9 @@ package com.kimwanyi.sacco.admin.controller;
 
 import com.kimwanyi.sacco.admin.entity.Admin;
 import com.kimwanyi.sacco.admin.service.AdminService;
-import com.kimwanyi.sacco.admin.service.AdminServiceImpl;
 import com.kimwanyi.sacco.common.exception.BusinessException;
+import com.kimwanyi.sacco.member.entity.MembershipApplication;
+import com.kimwanyi.sacco.member.service.MembershipApplicationService;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -11,6 +12,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.util.List;
 
 @Named("adminBean")
 @SessionScoped
@@ -19,11 +21,15 @@ public class AdminBean implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Inject
-    private AdminServiceImpl adminService;
+    private AdminService adminService;
+
+    @Inject
+    private MembershipApplicationService membershipApplicationService;
 
     private String email;
     private String password;
     private Admin loggedInAdmin;
+    private List<MembershipApplication> pendingApplications;
 
     public String login() {
         try {
@@ -45,6 +51,30 @@ public class AdminBean implements Serializable {
 
     public boolean isLoggedIn() {
         return loggedInAdmin != null;
+    }
+
+    public void loadPendingApplications() {
+        pendingApplications = membershipApplicationService.getPendingApplications();
+    }
+
+    public void approveApplication(MembershipApplication application) {
+        try {
+            membershipApplicationService.approveApplication(application);
+            loadPendingApplications();
+            addMessage(FacesMessage.SEVERITY_INFO, "Application approved successfully.");
+        } catch (BusinessException ex) {
+            addMessage(FacesMessage.SEVERITY_ERROR, ex.getMessage());
+        }
+    }
+
+    public void rejectApplication(MembershipApplication application) {
+        try {
+            membershipApplicationService.rejectApplication(application);
+            loadPendingApplications();
+            addMessage(FacesMessage.SEVERITY_INFO, "Application rejected successfully.");
+        } catch (BusinessException ex) {
+            addMessage(FacesMessage.SEVERITY_ERROR, ex.getMessage());
+        }
     }
 
     public String getEmail() {
@@ -69,6 +99,17 @@ public class AdminBean implements Serializable {
 
     public void setLoggedInAdmin(Admin loggedInAdmin) {
         this.loggedInAdmin = loggedInAdmin;
+    }
+
+    public List<MembershipApplication> getPendingApplications() {
+        if (pendingApplications == null) {
+            loadPendingApplications();
+        }
+        return pendingApplications;
+    }
+
+    public void setPendingApplications(List<MembershipApplication> pendingApplications) {
+        this.pendingApplications = pendingApplications;
     }
 
     private void addMessage(FacesMessage.Severity severity, String message) {
