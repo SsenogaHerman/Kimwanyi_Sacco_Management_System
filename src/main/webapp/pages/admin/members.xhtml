@@ -1,9 +1,85 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
-<h:head>
-    <title>Members</title>
-</h:head>
-<h:body>
-</h:body>
-</html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/admin-layout.xhtml">
+
+    <ui:define name="title">Members</ui:define>
+
+    <ui:define name="content">
+        <div class="admin-dashboard-header">
+            <div>
+                <span class="admin-dashboard-eyebrow">Members</span>
+                <h1>Active Members</h1>
+                <p>View SACCO member account information.</p>
+            </div>
+        </div>
+
+        <h:form id="adminMembersForm">
+            <p:growl id="memberMessages" showSummary="true" showDetail="false" life="5000" />
+
+            <p:card styleClass="admin-table-card"
+                    rendered="#{not empty adminMembersBean.members}">
+                <p:dataTable value="#{adminMembersBean.members}"
+                             var="member"
+                             paginator="true"
+                             rows="10"
+                             reflow="true"
+                             styleClass="admin-data-table">
+                    <p:column headerText="Member Number">
+                        <h:outputText value="#{member.membershipNumber}" />
+                    </p:column>
+
+                    <p:column headerText="Full Name">
+                        <h:outputText value="#{adminMembersBean.getFullName(member)}" />
+                    </p:column>
+
+                    <p:column headerText="Email">
+                        <h:outputText value="#{member.email}" />
+                    </p:column>
+
+                    <p:column headerText="Phone Number">
+                        <h:outputText value="#{member.phoneNumber}" />
+                    </p:column>
+
+                    <p:column headerText="Registration Date">
+                        <h:outputText value="#{adminMembersBean.formatDate(member.dateJoined)}" />
+                    </p:column>
+
+                    <p:column headerText="Status">
+                        <span class="admin-status-badge">
+                            <h:outputText value="#{member.status}" />
+                        </span>
+                    </p:column>
+
+                    <p:column headerText="Action">
+                        <p:commandButton value="Deactivate"
+                                         icon="pi pi-user-minus"
+                                         action="#{adminMembersBean.deactivateMember(member)}"
+                                         process="@this"
+                                         update="@form"
+                                         rendered="#{member.status eq 'ACTIVE'}"
+                                         styleClass="admin-reject-button" />
+                        <p:commandButton value="Activate"
+                                         icon="pi pi-user-plus"
+                                         action="#{adminMembersBean.activateMember(member)}"
+                                         process="@this"
+                                         update="@form"
+                                         rendered="#{member.status eq 'INACTIVE'}"
+                                         styleClass="admin-approve-button" />
+                    </p:column>
+                </p:dataTable>
+            </p:card>
+
+            <p:card styleClass="admin-empty-state"
+                    rendered="#{empty adminMembersBean.members}">
+                <div class="admin-empty-icon">
+                    <i class="pi pi-info-circle"></i>
+                </div>
+                <h2>No Members Found</h2>
+                <p>No members found.</p>
+            </p:card>
+        </h:form>
+    </ui:define>
+</ui:composition>

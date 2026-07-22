@@ -9,11 +9,17 @@ public interface MemberService {
 
     void updateMember(Member member);
 
+    void activateMember(Member member);
+
+    void deactivateMember(Member member);
+
     void deleteMember(Member member);
 
     Member findById(Long id);
 
     Member findByMembershipNumber(String membershipNumber);
+
+    Member login(String membershipNumber, String password);
 
     List<Member> getAllMembers();
 }

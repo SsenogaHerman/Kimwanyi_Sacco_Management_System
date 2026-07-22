@@ -1,9 +1,70 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
-<h:head>
-    <title>Loans</title>
-</h:head>
-<h:body>
-</h:body>
-</html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/admin-layout.xhtml">
+
+    <ui:define name="title">Loans</ui:define>
+
+    <ui:define name="content">
+        <div class="admin-dashboard-header">
+            <div>
+                <span class="admin-dashboard-eyebrow">Loans</span>
+                <h1>Approved Loans</h1>
+                <p>Monitor approved member loans across the SACCO.</p>
+            </div>
+        </div>
+
+        <p:card styleClass="admin-table-card"
+                rendered="#{not empty adminLoanBean.approvedLoans}">
+            <p:dataTable value="#{adminLoanBean.approvedLoans}"
+                         var="loan"
+                         reflow="true"
+                         scrollable="true"
+                         scrollHeight="520"
+                         styleClass="admin-data-table">
+                <p:column headerText="Loan ID">
+                    <h:outputText value="#{loan.id}" />
+                </p:column>
+
+                <p:column headerText="Member Number">
+                    <h:outputText value="#{empty loan.member ? '-' : loan.member.membershipNumber}" />
+                </p:column>
+
+                <p:column headerText="Member Name">
+                    <h:outputText value="#{adminLoanBean.getMemberName(loan)}" />
+                </p:column>
+
+                <p:column headerText="Principal Amount">
+                    <h:outputText value="#{adminLoanBean.formatCurrency(loan.principalAmount)}" />
+                </p:column>
+
+                <p:column headerText="Repayment Period">
+                    <h:outputText value="#{adminLoanBean.formatRepaymentPeriod(loan.repaymentPeriod)}" />
+                </p:column>
+
+                <p:column headerText="Total Repayment">
+                    <h:outputText value="#{adminLoanBean.formatCurrency(loan.totalRepayment)}" />
+                </p:column>
+
+                <p:column headerText="Remaining Balance">
+                    <h:outputText value="#{adminLoanBean.formatCurrency(loan.remainingBalance)}" />
+                </p:column>
+
+                <p:column headerText="Approval Date">
+                    <h:outputText value="#{adminLoanBean.formatDate(loan.approvalDate)}" />
+                </p:column>
+            </p:dataTable>
+        </p:card>
+
+        <p:card styleClass="admin-empty-state"
+                rendered="#{empty adminLoanBean.approvedLoans}">
+            <div class="admin-empty-icon">
+                <i class="pi pi-info-circle"></i>
+            </div>
+            <h2>No Approved Loans</h2>
+            <p>No approved loans available.</p>
+        </p:card>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/member-template.xhtml">
+
+    <ui:define name="title">Dashboard</ui:define>
+
+    <ui:define name="content">
+        <div class="dashboard-header">
+            <div>
+                <span class="dashboard-eyebrow">Member Dashboard</span>
+                <h1>
+                    Welcome,
+                    <span>
+                        <h:outputText value="#{empty memberLoginBean.loggedInMember ? 'Member' : memberLoginBean.loggedInMember.firstName}" />
+                    </span>
+                </h1>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <p:card styleClass="summary-card">
+                <div class="summary-card-content">
+                    <div class="summary-icon savings-icon">
+                        <i class="pi pi-chart-line"></i>
+                    </div>
+                    <div>
+                        <span class="summary-label">Savings Balance</span>
+                        <strong>UGX 128,450.00</strong>
+                        <span class="summary-note">Available balance</span>
+                    </div>
+                </div>
+            </p:card>
+
+            <p:card styleClass="summary-card">
+                <div class="summary-card-content">
+                    <div class="summary-icon loan-icon">
+                        <i class="pi pi-wallet"></i>
+                    </div>
+                    <div>
+                        <span class="summary-label">Active Loan</span>
+                        <strong>UGX 42,000.00</strong>
+                        <span class="summary-note">Next payment due soon</span>
+                    </div>
+                </div>
+            </p:card>
+
+            <p:card styleClass="summary-card">
+                <div class="summary-card-content">
+                    <div class="summary-icon transactions-icon">
+                        <i class="pi pi-receipt"></i>
+                    </div>
+                    <div>
+                        <span class="summary-label">Recent Transactions</span>
+                        <strong>8</strong>
+                        <span class="summary-note">This month</span>
+                    </div>
+                </div>
+            </p:card>
+
+            <p:card styleClass="summary-card">
+                <div class="summary-card-content">
+                    <div class="summary-icon status-icon">
+                        <i class="pi pi-verified"></i>
+                    </div>
+                    <div>
+                        <span class="summary-label">Account Status</span>
+                        <strong>
+                            <h:outputText value="#{empty memberLoginBean.loggedInMember ? 'ACTIVE' : memberLoginBean.loggedInMember.status}" />
+                        </strong>
+                        <span class="summary-note">Membership standing</span>
+                    </div>
+                </div>
+            </p:card>
+        </div>
+
+        <p:card styleClass="activity-card">
+            <f:facet name="title">Recent Activity</f:facet>
+            <p:dataTable value="#{memberDashboardBean.recentActivities}"
+                         var="activity"
+                         styleClass="activity-table"
+                         emptyMessage="No recent activity available."
+                         reflow="true">
+                <p:column headerText="Date">
+                    <h:outputText value="#{activity.date}" />
+                </p:column>
+                <p:column headerText="Activity">
+                    <h:outputText value="#{activity.description}" />
+                </p:column>
+                <p:column headerText="Amount">
+                    <h:outputText value="#{activity.amount}" />
+                </p:column>
+                <p:column headerText="Status">
+                    <span class="activity-status">
+                        <h:outputText value="#{activity.status}" />
+                    </span>
+                </p:column>
+            </p:dataTable>
+        </p:card>
+    </ui:define>
+</ui:composition>
+
+
+

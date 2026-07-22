@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Member Login</title>
+</h:head>
+<h:body>
+    <h:form>
+        <p:messages id="messages" showDetail="true" closable="true" />
+
+        <p:panel header="Member Login" style="max-width:400px;margin:2rem auto;">
+            <p:panelGrid columns="2" columnClasses="label,value" layout="grid" styleClass="ui-fluid">
+                <h:outputLabel for="membershipNumber" value="Membership Number" />
+                <p:inputText id="membershipNumber"
+                             value="#{memberLoginBean.membershipNumber}"
+                             required="true" />
+
+                <h:outputLabel for="password" value="Password" />
+                <p:password id="password"
+                            value="#{memberLoginBean.password}"
+                            required="true"
+                            feedback="false" />
+            </p:panelGrid>
+
+            <p:commandButton value="Login"
+                             action="#{memberLoginBean.login}"
+                             update="@form"
+                             style="margin-top:1rem;" />
+        </p:panel>
+    </h:form>
+</h:body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/member-template.xhtml">
+
+    <ui:define name="title">Apply for Loan</ui:define>
+
+    <ui:define name="content">
+        <h:form id="loanApplicationForm">
+            <p:growl id="loanMessages" showSummary="true" showDetail="false" life="5000" />
+
+            <div class="loan-application-layout">
+                <section class="loan-form-section">
+                    <div class="dashboard-header loan-page-header">
+                        <div>
+                            <span class="dashboard-eyebrow">Loan Application</span>
+                            <h1>How much would you like to borrow?</h1>
+                        </div>
+                    </div>
+
+                    <p:card styleClass="loan-form-card">
+                        <div class="loan-field-group">
+                            <h:outputLabel for="loanAmount" value="Loan amount" styleClass="loan-field-label" />
+                            <p:inputNumber id="loanAmount"
+                                           value="#{loanApplicationBean.loanAmount}"
+                                           symbol="UGX "
+                                           symbolPosition="p"
+                                           decimalPlaces="0"
+                                           thousandSeparator=","
+                                           decimalSeparator="."
+                                           minValue="0"
+                                           placeholder="UGX 500,000"
+                                           styleClass="loan-amount-input">
+                                <p:ajax update="loanSummary" />
+                            </p:inputNumber>
+                        </div>
+
+                        <div class="loan-field-group">
+                            <h:outputLabel for="purpose" value="Loan purpose" styleClass="loan-field-label" />
+                            <p:inputTextarea id="purpose"
+                                             value="#{loanApplicationBean.purpose}"
+                                             rows="4"
+                                             autoResize="false"
+                                             maxlength="255"
+                                             placeholder="Briefly describe what this loan will be used for"
+                                             styleClass="loan-purpose-input" />
+                        </div>
+
+                        <div class="loan-field-group">
+                            <div class="loan-input-heading">
+                                <h:outputLabel for="repaymentPeriod" value="Repayment period (months)" styleClass="loan-field-label" />
+                                <h:panelGroup id="repaymentPeriodText" styleClass="loan-period-value">
+                                    Repayment period:
+                                    <h:outputText value="#{loanApplicationBean.repaymentPeriod}" />
+                                    months
+                                </h:panelGroup>
+                            </div>
+                            <p:inputNumber id="repaymentPeriod"
+                                           value="#{loanApplicationBean.repaymentPeriod}"
+                                           decimalPlaces="0"
+                                           minValue="1"
+                                           maxValue="12"
+                                           suffix=" months"
+                                           placeholder="12 months"
+                                           styleClass="repayment-period-input">
+                                <p:ajax update="repaymentPeriodText loanSummary" />
+                            </p:inputNumber>
+                        </div>
+
+                    </p:card>
+                </section>
+
+                <p:outputPanel id="loanSummary" layout="block" styleClass="loan-summary-panel">
+                    <p:card styleClass="loan-summary-card">
+                        <f:facet name="title">Loan Summary</f:facet>
+
+                        <div class="loan-summary-row">
+                            <span>Loan Amount:</span>
+                            <strong>
+                                <h:outputText value="#{loanApplicationBean.formattedLoanAmount}" />
+                            </strong>
+                        </div>
+                        <div class="loan-summary-row">
+                            <span>Repayment Period:</span>
+                            <strong>
+                                <h:outputText value="#{loanApplicationBean.repaymentPeriod}" />
+                                months
+                            </strong>
+                        </div>
+                        <div class="loan-summary-row">
+                            <span>Interest Rate Applied:</span>
+                            <strong>
+                                <h:outputText value="#{loanApplicationBean.interestRate}" />%
+                            </strong>
+                        </div>
+                        <div class="loan-summary-total">
+                            <span>Estimated Monthly Payment:</span>
+                            <strong>
+                                <h:outputText value="#{loanApplicationBean.formattedEstimatedMonthlyPayment}" />
+                            </strong>
+                        </div>
+                    </p:card>
+
+                    <div class="loan-action-row">
+                        <p:commandButton value="Apply"
+                                         icon="pi pi-check"
+                                         action="#{loanApplicationBean.applyLoan}"
+                                         process="@form"
+                                         update="@form"
+                                         styleClass="loan-apply-button" />
+                    </div>
+                </p:outputPanel>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,14 +1,68 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
-<h:head>
-    <title>Admin Dashboard</title>
-</h:head>
-<h:body>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/admin-layout.xhtml">
 
-<p>Welcome to the Admin Dashboard!</p>
+    <ui:define name="title">Dashboard</ui:define>
 
-<h:button value="Membership Applications" outcome="/pages/admin/membership_applications.xhtml" />
+    <ui:define name="content">
+        <div class="admin-dashboard-header">
+            <div>
+                <span class="admin-dashboard-eyebrow">Overview</span>
+                <h1>Admin Dashboard</h1>
+                <p>Monitor core SACCO operations from one workspace.</p>
+            </div>
+        </div>
 
-</h:body>
-</html>
+        <div class="admin-summary-grid">
+            <p:card styleClass="admin-summary-card">
+                <div class="admin-summary-card-content">
+                    <div class="admin-summary-icon loan-applications-icon">
+                        <i class="pi pi-file"></i>
+                    </div>
+                    <div>
+                        <span>Pending Loan Applications</span>
+                        <strong>0</strong>
+                    </div>
+                </div>
+            </p:card>
+
+            <p:card styleClass="admin-summary-card">
+                <div class="admin-summary-card-content">
+                    <div class="admin-summary-icon member-applications-icon">
+                        <i class="pi pi-user-plus"></i>
+                    </div>
+                    <div>
+                        <span>Pending Member Applications</span>
+                        <strong>0</strong>
+                    </div>
+                </div>
+            </p:card>
+
+            <p:card styleClass="admin-summary-card">
+                <div class="admin-summary-card-content">
+                    <div class="admin-summary-icon active-loans-icon">
+                        <i class="pi pi-wallet"></i>
+                    </div>
+                    <div>
+                        <span>Active Loans</span>
+                        <strong>0</strong>
+                    </div>
+                </div>
+            </p:card>
+
+            <p:card styleClass="admin-summary-card">
+                <div class="admin-summary-card-content">
+                    <div class="admin-summary-icon active-members-icon">
+                        <i class="pi pi-users"></i>
+                    </div>
+                    <div>
+                        <span>Active Members</span>
+                        <strong>0</strong>
+                    </div>
+                </div>
+            </p:card>
+        </div>
+    </ui:define>
+</ui:composition>

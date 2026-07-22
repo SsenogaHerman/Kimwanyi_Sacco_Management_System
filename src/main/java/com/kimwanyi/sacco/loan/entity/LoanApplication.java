@@ -28,6 +28,7 @@ public class LoanApplication implements Serializable {
 
     private BigDecimal requestedAmount;
     private String purpose;
+    private Integer repaymentPeriod;
     private LocalDate applicationDate;
 
     @Enumerated(EnumType.STRING)
@@ -40,11 +41,12 @@ public class LoanApplication implements Serializable {
     public LoanApplication() {
     }
 
-    public LoanApplication(Long id, BigDecimal requestedAmount, String purpose, LocalDate applicationDate,
-                           LoanStatus status) {
+    public LoanApplication(Long id, BigDecimal requestedAmount, String purpose, Integer repaymentPeriod,
+                           LocalDate applicationDate, LoanStatus status) {
         this.id = id;
         this.requestedAmount = requestedAmount;
         this.purpose = purpose;
+        this.repaymentPeriod = repaymentPeriod;
         this.applicationDate = applicationDate;
         this.status = status;
     }
@@ -71,6 +73,14 @@ public class LoanApplication implements Serializable {
 
     public void setPurpose(String purpose) {
         this.purpose = purpose;
+    }
+
+    public Integer getRepaymentPeriod() {
+        return repaymentPeriod;
+    }
+
+    public void setRepaymentPeriod(Integer repaymentPeriod) {
+        this.repaymentPeriod = repaymentPeriod;
     }
 
     public LocalDate getApplicationDate() {

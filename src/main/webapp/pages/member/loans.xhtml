@@ -1,9 +1,83 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
-<h:head>
-    <title>Loans</title>
-</h:head>
-<h:body>
-</h:body>
-</html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/member-template.xhtml">
+
+    <ui:define name="title">My Loan</ui:define>
+
+    <ui:define name="content">
+        <h:outputStylesheet library="css" name="loanpage.css" target="head" />
+
+        <div class="loan-page-heading">
+            <span class="dashboard-eyebrow">Loan Account</span>
+            <h1>My Loan</h1>
+            <p>View your current loan information.</p>
+        </div>
+
+        <p:card styleClass="current-loan-card" rendered="#{not empty memberLoanBean.currentLoan}">
+            <f:facet name="title">
+                <div class="loan-card-title-row">
+                    <span>Current Loan Summary</span>
+                    <span class="loan-status-badge">
+                        <h:outputText value="#{memberLoanBean.currentLoan.status}" />
+                    </span>
+                </div>
+            </f:facet>
+
+            <div class="loan-detail-grid">
+                <div class="loan-detail-item">
+                    <span>Principal Amount</span>
+                    <strong>
+                        <h:outputText value="#{memberLoanBean.formattedPrincipalAmount}" />
+                    </strong>
+                </div>
+
+                <div class="loan-detail-item">
+                    <span>Interest Rate Applied</span>
+                    <strong>
+                        <h:outputText value="#{memberLoanBean.formattedInterestRate}" />
+                    </strong>
+                </div>
+
+                <div class="loan-detail-item">
+                    <span>Repayment Period</span>
+                    <strong>
+                        <h:outputText value="#{memberLoanBean.formattedRepaymentPeriod}" />
+                    </strong>
+                </div>
+
+                <div class="loan-detail-item">
+                    <span>Total Repayment</span>
+                    <strong>
+                        <h:outputText value="#{memberLoanBean.formattedTotalRepayment}" />
+                    </strong>
+                </div>
+
+                <div class="loan-detail-item remaining-balance-item">
+                    <span>Remaining Balance</span>
+                    <strong>
+                        <h:outputText value="#{memberLoanBean.formattedRemainingBalance}" />
+                    </strong>
+                </div>
+            </div>
+        </p:card>
+
+        <p:card styleClass="loan-empty-state" rendered="#{empty memberLoanBean.currentLoan}">
+            <div class="loan-empty-icon">
+                <i class="pi pi-info-circle"></i>
+            </div>
+            <h2>No Active Loan</h2>
+            <p>
+                You do not have an active loan at the moment.
+                Once your loan application is approved, your loan details will appear here.
+            </p>
+            <p:button value="Apply for Loan"
+                      icon="pi pi-plus-circle"
+                      outcome="/pages/member/apply-loan.xhtml"
+                      styleClass="loan-empty-action" />
+        </p:card>
+    </ui:define>
+</ui:composition>

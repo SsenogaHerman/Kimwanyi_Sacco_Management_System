@@ -10,11 +10,15 @@ public interface MemberDAO {
 
     void update(Member member);
 
+    void updateMemberStatus(Member member);
+
     void delete(Member member);
 
     Member findById(Long id);
 
     Member findByMembershipNumber(String membershipNumber);
+
+    Member login(String membershipNumber, String password);
 
     Member findByEmail(String email);
 
