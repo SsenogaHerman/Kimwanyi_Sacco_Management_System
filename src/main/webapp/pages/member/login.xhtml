@@ -5,30 +5,57 @@
       xmlns:p="http://primefaces.org/ui">
 <h:head>
     <title>Member Login</title>
+    <h:outputStylesheet library="css" name="auth.css" />
 </h:head>
 <h:body>
-    <h:form>
-        <p:messages id="messages" showDetail="true" closable="true" />
+    <main class="auth-page member-auth-page">
+        <section class="auth-card">
+            <div class="auth-brand">
+                <span class="auth-brand-icon">
+                    <i class="pi pi-building"></i>
+                </span>
+                <div>
+                    <span class="auth-eyebrow">Member Access</span>
+                    <h1>Kimwanyi SACCO Member Portal</h1>
+                </div>
+            </div>
 
-        <p:panel header="Member Login" style="max-width:400px;margin:2rem auto;">
-            <p:panelGrid columns="2" columnClasses="label,value" layout="grid" styleClass="ui-fluid">
-                <h:outputLabel for="membershipNumber" value="Membership Number" />
-                <p:inputText id="membershipNumber"
-                             value="#{memberLoginBean.membershipNumber}"
-                             required="true" />
+            <h:form styleClass="auth-form">
+                <p:messages id="messages" showDetail="true" closable="true" />
 
-                <h:outputLabel for="password" value="Password" />
-                <p:password id="password"
-                            value="#{memberLoginBean.password}"
-                            required="true"
-                            feedback="false" />
-            </p:panelGrid>
+                <div class="auth-field">
+                    <h:outputLabel for="membershipNumber" value="Membership Number" styleClass="auth-label" />
+                    <p:inputText id="membershipNumber"
+                                 value="#{memberLoginBean.membershipNumber}"
+                                 required="true"
+                                 styleClass="auth-input" />
+                </div>
 
-            <p:commandButton value="Login"
-                             action="#{memberLoginBean.login}"
-                             update="@form"
-                             style="margin-top:1rem;" />
-        </p:panel>
-    </h:form>
+                <div class="auth-field">
+                    <div class="auth-label-row">
+                        <h:outputLabel for="password" value="Password" styleClass="auth-label" />
+                        <h:outputLink value="#" styleClass="auth-forgot-link">Forgot password?</h:outputLink>
+                    </div>
+                    <p:password id="password"
+                                value="#{memberLoginBean.password}"
+                                required="true"
+                                feedback="false"
+                                toggleMask="true"
+                                styleClass="auth-password-toggle" />
+                </div>
+
+                <p:commandButton value="Login"
+                                 icon="pi pi-sign-in"
+                                 action="#{memberLoginBean.login}"
+                                 update="@form"
+                                 styleClass="auth-submit-button member-auth-button" />
+
+                <p class="auth-footer-text">
+                    Do not have an account?
+                    <h:link outcome="/pages/member/signup.xhtml" value="Sign Up" styleClass="auth-footer-link" />
+                </p>
+            </h:form>
+        </section>
+    </main>
 </h:body>
 </html>

@@ -29,7 +29,11 @@
                     </div>
                     <div>
                         <span class="summary-label">Savings Balance</span>
-                        <strong>UGX 128,450.00</strong>
+                        <strong>
+                            <h:outputText value="#{memberDashboardBean.savingsBalance}">
+                                <f:convertNumber pattern="'UGX' #,##0.00" />
+                            </h:outputText>
+                        </strong>
                         <span class="summary-note">Available balance</span>
                     </div>
                 </div>
@@ -42,8 +46,12 @@
                     </div>
                     <div>
                         <span class="summary-label">Active Loan</span>
-                        <strong>UGX 42,000.00</strong>
-                        <span class="summary-note">Next payment due soon</span>
+                        <strong>
+                            <h:outputText value="#{memberDashboardBean.activeLoanBalance}">
+                                <f:convertNumber pattern="'UGX' #,##0.00" />
+                            </h:outputText>
+                        </strong>
+                        <span class="summary-note">Remaining balance</span>
                     </div>
                 </div>
             </p:card>
@@ -55,7 +63,9 @@
                     </div>
                     <div>
                         <span class="summary-label">Recent Transactions</span>
-                        <strong>8</strong>
+                        <strong>
+                            <h:outputText value="#{memberDashboardBean.currentMonthTransactionCount}" />
+                        </strong>
                         <span class="summary-note">This month</span>
                     </div>
                 </div>
@@ -84,24 +94,26 @@
                          styleClass="activity-table"
                          emptyMessage="No recent activity available."
                          reflow="true">
-                <p:column headerText="Date">
-                    <h:outputText value="#{activity.date}" />
-                </p:column>
-                <p:column headerText="Activity">
-                    <h:outputText value="#{activity.description}" />
-                </p:column>
                 <p:column headerText="Amount">
-                    <h:outputText value="#{activity.amount}" />
+                    <h:outputText value="#{activity.amount}">
+                        <f:convertNumber pattern="'UGX' #,##0.00" />
+                    </h:outputText>
                 </p:column>
-                <p:column headerText="Status">
+                <p:column headerText="Transaction Date">
+                    <h:outputText value="#{activity.transactionDate}">
+                        <f:convertDateTime type="localDate" pattern="dd MMM yyyy" />
+                    </h:outputText>
+                </p:column>
+                <p:column headerText="Transaction Type">
                     <span class="activity-status">
-                        <h:outputText value="#{activity.status}" />
+                        <h:outputText value="#{activity.transactionType}" />
                     </span>
+                </p:column>
+                <p:column headerText="Description">
+                    <h:outputText value="#{activity.description}" />
                 </p:column>
             </p:dataTable>
         </p:card>
     </ui:define>
 </ui:composition>
-
-
 

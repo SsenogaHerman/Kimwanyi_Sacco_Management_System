@@ -10,8 +10,10 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.List;
 
 @Named("adminBean")
@@ -30,6 +32,8 @@ public class AdminBean implements Serializable {
     private String password;
     private Admin loggedInAdmin;
     private List<MembershipApplication> pendingApplications;
+    private MembershipApplication selectedApplication;
+    private BigDecimal openingDeposit;
 
     public String login() {
         try {
@@ -57,13 +61,27 @@ public class AdminBean implements Serializable {
         pendingApplications = membershipApplicationService.getPendingApplications();
     }
 
-    public void approveApplication(MembershipApplication application) {
+    public void openApprovalDialog(MembershipApplication application) {
+        selectedApplication = application;
+        openingDeposit = null;
+        PrimeFaces.current().ajax().update("applicationsForm:approvalDialog");
+        PrimeFaces.current().executeScript("PF('approvalDialogWidget').show()");
+    }
+
+    public void confirmApproval() {
         try {
-            membershipApplicationService.approveApplication(application);
+            membershipApplicationService.approveApplication(selectedApplication, openingDeposit);
             loadPendingApplications();
-            addMessage(FacesMessage.SEVERITY_INFO, "Application approved successfully.");
+            selectedApplication = null;
+            openingDeposit = null;
+            addMessage(
+                    FacesMessage.SEVERITY_INFO,
+                    "Member approved successfully. Savings account created and opening deposit recorded successfully."
+            );
+            PrimeFaces.current().executeScript("PF('approvalDialogWidget').hide()");
         } catch (BusinessException ex) {
             addMessage(FacesMessage.SEVERITY_ERROR, ex.getMessage());
+            PrimeFaces.current().ajax().update("applicationsForm:messages applicationsForm:approvalDialog");
         }
     }
 
@@ -110,6 +128,22 @@ public class AdminBean implements Serializable {
 
     public void setPendingApplications(List<MembershipApplication> pendingApplications) {
         this.pendingApplications = pendingApplications;
+    }
+
+    public MembershipApplication getSelectedApplication() {
+        return selectedApplication;
+    }
+
+    public void setSelectedApplication(MembershipApplication selectedApplication) {
+        this.selectedApplication = selectedApplication;
+    }
+
+    public BigDecimal getOpeningDeposit() {
+        return openingDeposit;
+    }
+
+    public void setOpeningDeposit(BigDecimal openingDeposit) {
+        this.openingDeposit = openingDeposit;
     }
 
     private void addMessage(FacesMessage.Severity severity, String message) {

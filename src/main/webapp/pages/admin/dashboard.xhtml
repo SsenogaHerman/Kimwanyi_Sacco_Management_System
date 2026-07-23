@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/templates/admin-layout.xhtml">
@@ -23,7 +24,9 @@
                     </div>
                     <div>
                         <span>Pending Loan Applications</span>
-                        <strong>0</strong>
+                        <strong>
+                            <h:outputText value="#{adminDashboardBean.pendingLoanApplications}" />
+                        </strong>
                     </div>
                 </div>
             </p:card>
@@ -35,7 +38,9 @@
                     </div>
                     <div>
                         <span>Pending Member Applications</span>
-                        <strong>0</strong>
+                        <strong>
+                            <h:outputText value="#{adminDashboardBean.pendingMemberApplications}" />
+                        </strong>
                     </div>
                 </div>
             </p:card>
@@ -47,7 +52,9 @@
                     </div>
                     <div>
                         <span>Active Loans</span>
-                        <strong>0</strong>
+                        <strong>
+                            <h:outputText value="#{adminDashboardBean.activeLoans}" />
+                        </strong>
                     </div>
                 </div>
             </p:card>
@@ -59,7 +66,9 @@
                     </div>
                     <div>
                         <span>Active Members</span>
-                        <strong>0</strong>
+                        <strong>
+                            <h:outputText value="#{adminDashboardBean.activeMembers}" />
+                        </strong>
                     </div>
                 </div>
             </p:card>

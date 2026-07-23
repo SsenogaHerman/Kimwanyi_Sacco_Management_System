@@ -6,7 +6,9 @@
       xmlns:p="http://primefaces.org/ui"
 >
 <f:view>
-    <h:head></h:head>
+    <h:head>
+        <h:outputStylesheet library="css" name="auth.css" />
+    </h:head>
     <h:body>
 
         <h:panelGroup styleClass="sign-form">
@@ -36,10 +38,20 @@
 
 
                         <h:outputLabel for="password" value="Password" />
-                        <p:password id="password" value="#{memberBean.application.password}" required="true" feedback="true" match="confirmPassword" />
+                        <p:password id="password"
+                                    value="#{memberBean.application.password}"
+                                    required="true"
+                                    feedback="true"
+                                    match="confirmPassword"
+                                    toggleMask="true"
+                                    styleClass="auth-password-toggle" />
 
                         <h:outputLabel for="confirmPassword" value="Confirm Password" />
-                        <p:password id="confirmPassword" required="true" feedback="false" />
+                        <p:password id="confirmPassword"
+                                    required="true"
+                                    feedback="false"
+                                    toggleMask="true"
+                                    styleClass="auth-password-toggle" />
                     </p:panelGrid>
 
                     <p:commandButton value="Create Account"
