@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"
       xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
       xmlns:h="jakarta.faces.html"
       xmlns:p="http://primefaces.org/ui">
 <h:head>
@@ -44,10 +45,15 @@
                     <div class="auth-field">
                         <h:outputLabel for="email" value="Email" styleClass="auth-label" />
                         <p:inputText id="email"
-
                                      value="#{memberBean.application.email}"
                                      required="true"
-                                     styleClass="auth-input" />
+                                     placeholder="example@email.com"
+                                     validatorMessage="Please enter a valid email address."
+                                     styleClass="auth-input">
+                            <f:validateRegex pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$" />
+                            <p:ajax event="blur" process="@this" update="emailMessage" />
+                        </p:inputText>
+                        <p:message id="emailMessage" for="email" display="text" styleClass="auth-field-message" />
                     </div>
 
                     <div class="auth-field">
@@ -55,7 +61,13 @@
                         <p:inputText id="phoneNumber"
                                      value="#{memberBean.application.phoneNumber}"
                                      required="true"
-                                     styleClass="auth-input" />
+                                     placeholder="0700000000 or +256700000000"
+                                     validatorMessage="Please enter a valid Ugandan phone number."
+                                     styleClass="auth-input">
+                            <f:validateRegex pattern="^(\+?256|0)(3|4|7)[0-9]{8}$" />
+                            <p:ajax event="blur" process="@this" update="phoneNumberMessage" />
+                        </p:inputText>
+                        <p:message id="phoneNumberMessage" for="phoneNumber" display="text" styleClass="auth-field-message" />
                     </div>
 
                     <div class="auth-field">
