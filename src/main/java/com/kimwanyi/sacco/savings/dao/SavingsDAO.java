@@ -17,6 +17,8 @@ public interface SavingsDAO {
 
     List<SavingsTransaction> findRecentTransactionsByMemberId(Long memberId, int maxResults, Session session);
 
+    List<SavingsTransaction> findTransactionsByMemberId(Long memberId, Session session);
+
     long countTransactionsByMemberIdFromDate(Long memberId, LocalDate fromDate, Session session);
 
     void update(SavingsAccount savingsAccount, Session session);

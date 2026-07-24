@@ -11,6 +11,8 @@ public interface SavingsService {
 
     Member findMemberForWithdrawal(String membershipNumber);
 
+    Member findMemberForInternalTransfer(Member sender, String recipientMembershipNumber);
+
     BigDecimal getSavingsBalance(String membershipNumber);
 
     BigDecimal getSavingsBalance(Member member);
@@ -22,4 +24,6 @@ public interface SavingsService {
     void deposit(String membershipNumber, BigDecimal amount);
 
     void withdraw(String membershipNumber, BigDecimal amount);
+
+    void transferToMember(Member sender, String recipientMembershipNumber, BigDecimal amount);
 }

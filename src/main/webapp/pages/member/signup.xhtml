@@ -1,43 +1,81 @@
 <!DOCTYPE html>
 <html lang="en"
       xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:f="jakarta.faces.core"
       xmlns:h="jakarta.faces.html"
-      xmlns:p="http://primefaces.org/ui"
->
-<f:view>
-    <h:head>
-        <h:outputStylesheet library="css" name="auth.css" />
-    </h:head>
-    <h:body>
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Member Sign Up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <h:outputStylesheet library="css" name="auth.css" />
+</h:head>
+<h:body>
+    <main class="auth-page member-auth-page signup-auth-page">
+        <section class="auth-card signup-auth-card">
+            <div class="auth-brand signup-auth-brand">
+                <span class="auth-brand-icon">
+                    <i class="pi pi-building-columns"></i>
+                </span>
+                <div>
+                    <span class="auth-eyebrow">Member Registration</span>
+                    <h1>Create your Kimwanyi SACCO account</h1>
+                </div>
+            </div>
 
-        <h:panelGroup styleClass="sign-form">
-            <h:form>
+            <h:form styleClass="auth-form signup-auth-form">
                 <p:messages id="messages" showDetail="true" closable="true" />
 
-                <p:panel header="Create Account">
-                    <p:panelGrid columns="2" columnClasses="label,value" layout="grid" styleClass="ui-fluid">
-                        <h:outputLabel for="firstName" value="First Name" />
-                        <p:inputText id="firstName" value="#{memberBean.application.firstName}" required="true" />
+                <div class="signup-form-grid">
+                    <div class="auth-field">
+                        <h:outputLabel for="firstName" value="First Name" styleClass="auth-label" />
+                        <p:inputText id="firstName"
+                                     value="#{memberBean.application.firstName}"
+                                     required="true"
+                                     styleClass="auth-input" />
+                    </div>
 
-                        <h:outputLabel for="lastName" value="Last Name" />
-                        <p:inputText id="lastName" value="#{memberBean.application.lastName}" required="true" />
+                    <div class="auth-field">
+                        <h:outputLabel for="lastName" value="Last Name" styleClass="auth-label" />
+                        <p:inputText id="lastName"
+                                     value="#{memberBean.application.lastName}"
+                                     required="true"
+                                     styleClass="auth-input" />
+                    </div>
 
-                        <h:outputLabel for="email" value="Email" />
-                        <p:inputText id="email" value="#{memberBean.application.email}" required="true" />
+                    <div class="auth-field">
+                        <h:outputLabel for="email" value="Email" styleClass="auth-label" />
+                        <p:inputText id="email"
 
-                        <h:outputLabel for="ninNumber" value="NIN Number" />
-                        <p:inputText id="ninNumber" value="#{memberBean.application.nin}" required="true" />
+                                     value="#{memberBean.application.email}"
+                                     required="true"
+                                     styleClass="auth-input" />
+                    </div>
 
-                        <h:outputLabel for="phoneNumber" value="Phone Number" />
-                        <p:inputText id="phoneNumber" value="#{memberBean.application.phoneNumber}" required="true" />
+                    <div class="auth-field">
+                        <h:outputLabel for="phoneNumber" value="Phone Number" styleClass="auth-label" />
+                        <p:inputText id="phoneNumber"
+                                     value="#{memberBean.application.phoneNumber}"
+                                     required="true"
+                                     styleClass="auth-input" />
+                    </div>
 
-                        <h:outputLabel for="address" value="Address" />
-                        <p:inputText id="address" value="#{memberBean.application.address}" required="true" />
+                    <div class="auth-field">
+                        <h:outputLabel for="ninNumber" value="NIN Number" styleClass="auth-label" />
+                        <p:inputText id="ninNumber"
+                                     value="#{memberBean.application.nin}"
+                                     required="true"
+                                     styleClass="auth-input" />
+                    </div>
 
+                    <div class="auth-field">
+                        <h:outputLabel for="address" value="Address" styleClass="auth-label" />
+                        <p:inputText id="address"
+                                     value="#{memberBean.application.address}"
+                                     required="true"
+                                     styleClass="auth-input" />
+                    </div>
 
-
-                        <h:outputLabel for="password" value="Password" />
+                    <div class="auth-field">
+                        <h:outputLabel for="password" value="Password" styleClass="auth-label" />
                         <p:password id="password"
                                     value="#{memberBean.application.password}"
                                     required="true"
@@ -45,26 +83,30 @@
                                     match="confirmPassword"
                                     toggleMask="true"
                                     styleClass="auth-password-toggle" />
+                    </div>
 
-                        <h:outputLabel for="confirmPassword" value="Confirm Password" />
+                    <div class="auth-field">
+                        <h:outputLabel for="confirmPassword" value="Confirm Password" styleClass="auth-label" />
                         <p:password id="confirmPassword"
                                     required="true"
                                     feedback="false"
                                     toggleMask="true"
                                     styleClass="auth-password-toggle" />
-                    </p:panelGrid>
+                    </div>
+                </div>
 
-                    <p:commandButton value="Create Account"
-                                     action="#{memberBean.register}"
-                                     update="@form"
-                                     style="margin-top:1rem;" />
-                </p:panel>
+                <p:commandButton value="Create Account"
+                                 icon="pi pi-user-plus"
+                                 action="#{memberBean.register}"
+                                 update="@form"
+                                 styleClass="auth-submit-button member-auth-button signup-submit-button" />
+
+                <p class="auth-footer-text">
+                    Already have an account?
+                    <h:link outcome="/pages/member/login.xhtml" value="Login" styleClass="auth-footer-link" />
+                </p>
             </h:form>
-
-
-        </h:panelGroup>
-
-
-    </h:body>
-</f:view>
+        </section>
+    </main>
+</h:body>
 </html>

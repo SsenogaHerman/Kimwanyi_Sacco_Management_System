@@ -2,5 +2,6 @@ package com.kimwanyi.sacco.common.enums;
 
 public enum TransactionType {
     DEPOSIT,
-    WITHDRAWAL
+    WITHDRAWAL,
+    INTERNAL_TRANSFER
 }

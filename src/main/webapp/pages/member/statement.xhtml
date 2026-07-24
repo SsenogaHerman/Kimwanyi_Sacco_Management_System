@@ -1,9 +1,46 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
-<h:head>
-    <title>Statement</title>
-</h:head>
-<h:body>
-</h:body>
-</html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/member-template.xhtml">
+
+    <ui:define name="title">Account Statement</ui:define>
+
+    <ui:define name="content">
+        <h:outputStylesheet library="css" name="member-statement.css" target="head" />
+
+        <div class="dashboard-header statement-page-header">
+            <div>
+                <span class="dashboard-eyebrow">Reporting</span>
+                <h1>Account Statement</h1>
+                <p>Generate a PDF statement for your savings account and transaction history.</p>
+            </div>
+        </div>
+
+        <h:form id="memberStatementForm">
+            <p:messages id="statementMessages" showDetail="true" closable="true" />
+
+            <p:card styleClass="statement-card">
+                <div class="statement-card-content">
+                    <div class="statement-icon">
+                        <i class="pi pi-file-pdf"></i>
+                    </div>
+                    <div>
+                        <span class="statement-label">PDF Statement</span>
+                        <strong>Kimwanyi SACCO Account Statement</strong>
+                        <p>The statement includes your member details, savings account balance, account opening date, and savings transactions.</p>
+                    </div>
+                </div>
+
+                <div class="statement-actions">
+                    <p:commandButton value="Generate Statement"
+                                     icon="pi pi-download"
+                                     action="#{statementBean.generateStatement}"
+                                     ajax="false"
+                                     styleClass="statement-button" />
+                </div>
+            </p:card>
+        </h:form>
+    </ui:define>
+</ui:composition>

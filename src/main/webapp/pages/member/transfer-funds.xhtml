@@ -1,12 +1,114 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:f="jakarta.faces.core"
-      xmlns:h="jakarta.faces.html">
-<f:view>
-    <h:head></h:head>
-    <h:body>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/templates/member-template.xhtml">
 
-    </h:body>
-</f:view>
-</html>
+    <ui:define name="title">Transfer Funds</ui:define>
+
+    <ui:define name="content">
+        <h:outputStylesheet library="css" name="member-transfer.css" target="head" />
+
+        <div class="dashboard-header transfer-page-header">
+            <div>
+                <span class="dashboard-eyebrow">Internal Transfer</span>
+                <h1>Transfer Funds</h1>
+                <p>Send money from your savings account to another Kimwanyi SACCO member.</p>
+            </div>
+        </div>
+
+        <h:form id="memberTransferForm">
+            <p:growl id="transferMessages" showSummary="true" showDetail="false" life="5000" />
+
+            <div class="member-transfer-layout">
+                <p:card styleClass="member-transfer-form-card">
+                    <div class="member-transfer-field">
+                        <h:outputLabel for="recipientMembershipNumber"
+                                       value="Recipient Membership Number"
+                                       styleClass="member-transfer-label" />
+                        <p:inputText id="recipientMembershipNumber"
+                                     value="#{memberTransferBean.recipientMembershipNumber}"
+                                     placeholder="Enter recipient member number"
+                                     styleClass="member-transfer-input">
+                            <p:ajax event="blur"
+                                    listener="#{memberTransferBean.lookupRecipient}"
+                                    process="@this"
+                                    update="transferMessages transferSummary transferActions" />
+                        </p:inputText>
+                    </div>
+
+                    <div class="member-transfer-field">
+                        <h:outputLabel for="transferAmount"
+                                       value="Amount to Transfer"
+                                       styleClass="member-transfer-label" />
+                        <p:inputNumber id="transferAmount"
+                                       value="#{memberTransferBean.transferAmount}"
+                                       symbol="UGX "
+                                       symbolPosition="p"
+                                       decimalPlaces="0"
+                                       thousandSeparator=","
+                                       decimalSeparator="."
+                                       minValue="0"
+                                       placeholder="UGX 50,000"
+                                       styleClass="member-transfer-input">
+                            <p:ajax event="blur"
+                                    process="@this"
+                                    update="transferSummary transferActions" />
+                        </p:inputNumber>
+                    </div>
+
+                    <p:outputPanel id="transferActions" layout="block" styleClass="member-transfer-actions">
+                        <p:commandButton value="Transfer"
+                                         icon="pi pi-send"
+                                         action="#{memberTransferBean.transferFunds}"
+                                         process="@form"
+                                         update="@form"
+                                         disabled="#{empty memberTransferBean.recipientMember}"
+                                         styleClass="member-transfer-button" />
+                    </p:outputPanel>
+                </p:card>
+
+                <p:outputPanel id="transferSummary" layout="block">
+                    <p:card styleClass="member-transfer-summary-card"
+                            rendered="#{not empty memberTransferBean.recipientMember}">
+                        <div class="member-transfer-summary-header">
+                            <div class="member-transfer-summary-icon">
+                                <i class="pi pi-user"></i>
+                            </div>
+                            <div>
+                                <span>Recipient</span>
+                                <strong>
+                                    <h:outputText value="#{memberTransferBean.recipientName}" />
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="member-transfer-summary-grid">
+                            <div>
+                                <span>Membership Number</span>
+                                <strong>
+                                    <h:outputText value="#{memberTransferBean.recipientMember.membershipNumber}" />
+                                </strong>
+                            </div>
+                            <div>
+                                <span>Amount</span>
+                                <strong>
+                                    <h:outputText value="#{memberTransferBean.transferAmount}">
+                                        <f:convertNumber pattern="'UGX' #,##0" />
+                                    </h:outputText>
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="member-transfer-confirmation">
+                            <i class="pi pi-check-circle"></i>
+                            <span>Recipient confirmed. Review the details before transferring.</span>
+                        </div>
+                    </p:card>
+                </p:outputPanel>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

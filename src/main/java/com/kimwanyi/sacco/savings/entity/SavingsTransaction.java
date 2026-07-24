@@ -1,9 +1,9 @@
 package com.kimwanyi.sacco.savings.entity;
 
 import com.kimwanyi.sacco.common.enums.TransactionType;
+import com.kimwanyi.sacco.common.converter.TransactionTypeConverter;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,7 +28,7 @@ public class SavingsTransaction implements Serializable {
     private BigDecimal amount;
     private LocalDate transactionDate;
 
-    @Enumerated(EnumType.STRING)
+    @Convert(converter = TransactionTypeConverter.class)
     private TransactionType transactionType;
 
     private BigDecimal balanceAfterTransaction;

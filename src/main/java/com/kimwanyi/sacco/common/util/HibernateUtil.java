@@ -1,6 +1,7 @@
 package com.kimwanyi.sacco.common.util;
 
 import com.kimwanyi.sacco.admin.entity.Admin;
+import com.kimwanyi.sacco.common.converter.TransactionTypeConverter;
 import com.kimwanyi.sacco.loan.entity.Loan;
 import com.kimwanyi.sacco.loan.entity.LoanApplication;
 import com.kimwanyi.sacco.loan.entity.LoanRepayment;
@@ -24,6 +25,7 @@ public final class HibernateUtil {
                         MembershipApplication.class,
                         SavingsAccount.class,
                         SavingsTransaction.class,
+                        TransactionTypeConverter.class,
                         Loan.class,
                         LoanApplication.class,
                         LoanRepayment.class
