@@ -1,10 +1,7 @@
 package com.kimwanyi.sacco.admin.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.annotation.Nonnull;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 
@@ -24,7 +21,7 @@ public class Admin implements Serializable {
     private String fullName;
 
     public Admin() {
-    }
+   }
 
     public Admin(Long id, String username, String password, String email, String fullName) {
         this.id = id;
@@ -33,6 +30,7 @@ public class Admin implements Serializable {
         this.email = email;
         this.fullName = fullName;
     }
+
 
     public Long getId() {
         return id;
